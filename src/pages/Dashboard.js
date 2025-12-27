@@ -138,29 +138,39 @@ const Dashboard = () => {
                  <Card className="bg-gradient-to-br from-green-200 to-green-300 text-green-800">
                     <div className="flex items-center space-x-4">
                         <div className="bg-white/40 p-3 rounded-full"><ArrowRightCircle size={24} /></div>
-                        <div onClick={() => setIsIncomeVisible(!isIncomeVisible)} className="cursor-pointer min-w-0">
+                        <button
+                            type="button"
+                            onClick={() => setIsIncomeVisible(!isIncomeVisible)}
+                            className="cursor-pointer min-w-0 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-lg -m-1 p-1"
+                            aria-label={`Total Income ${isIncomeVisible ? formatCurrency(totalIncome) : 'Hidden'}. Click to ${isIncomeVisible ? 'hide' : 'show'}.`}
+                        >
                             <div className="flex items-center space-x-2">
                                 <p className="text-lg">Total Income</p>
-                                {isIncomeVisible ? <Eye size={20} /> : <EyeOff size={20} />}
+                                {isIncomeVisible ? <Eye size={20} aria-hidden="true" /> : <EyeOff size={20} aria-hidden="true" />}
                             </div>
-                            <p className="text-3xl font-bold break-words">
+                            <p className="text-3xl font-bold break-words" aria-hidden="true">
                                 {isIncomeVisible ? formatCurrency(totalIncome) : '******'}
                             </p>
-                        </div>
+                        </button>
                     </div>
                 </Card>
                 <Card className="bg-gradient-to-br from-red-200 to-red-300 text-red-800">
                     <div className="flex items-center space-x-4">
                         <div className="bg-white/40 p-3 rounded-full"><ArrowLeftCircle size={24} /></div>
-                        <div onClick={() => setIsExpenseVisible(!isExpenseVisible)} className="cursor-pointer min-w-0">
+                        <button
+                            type="button"
+                            onClick={() => setIsExpenseVisible(!isExpenseVisible)}
+                            className="cursor-pointer min-w-0 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-lg -m-1 p-1"
+                            aria-label={`Total Expense ${isExpenseVisible ? formatCurrency(totalExpense) : 'Hidden'}. Click to ${isExpenseVisible ? 'hide' : 'show'}.`}
+                        >
                             <div className="flex items-center space-x-2">
                                 <p className="text-lg">Total Expense</p>
-                                {isExpenseVisible ? <Eye size={20} /> : <EyeOff size={20} />}
+                                {isExpenseVisible ? <Eye size={20} aria-hidden="true" /> : <EyeOff size={20} aria-hidden="true" />}
                             </div>
-                            <p className="text-3xl font-bold break-words">
+                            <p className="text-3xl font-bold break-words" aria-hidden="true">
                                 {isExpenseVisible ? formatCurrency(totalExpense) : '******'}
                             </p>
-                        </div>
+                        </button>
                     </div>
                 </Card>
                 <Card className="bg-gradient-to-br from-indigo-200 to-purple-300 text-indigo-800">
@@ -168,15 +178,20 @@ const Dashboard = () => {
                         <div className="bg-white/40 p-3 rounded-full flex items-center justify-center w-12 h-12">
                             <span className="text-2xl font-bold">Rp</span>
                         </div>
-                        <div onClick={() => setIsBalanceVisible(!isBalanceVisible)} className="cursor-pointer min-w-0">
+                        <button
+                            type="button"
+                            onClick={() => setIsBalanceVisible(!isBalanceVisible)}
+                            className="cursor-pointer min-w-0 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-lg -m-1 p-1"
+                            aria-label={`Balance ${isBalanceVisible ? formatCurrency(balance) : 'Hidden'}. Click to ${isBalanceVisible ? 'hide' : 'show'}.`}
+                        >
                             <div className="flex items-center space-x-2">
                                 <p className="text-lg">Balance</p>
-                                {isBalanceVisible ? <Eye size={20} /> : <EyeOff size={20} />}
+                                {isBalanceVisible ? <Eye size={20} aria-hidden="true" /> : <EyeOff size={20} aria-hidden="true" />}
                             </div>
-                            <p className="text-3xl font-bold break-words">
+                            <p className="text-3xl font-bold break-words" aria-hidden="true">
                                 {isBalanceVisible ? formatCurrency(balance) : '******'}
                             </p>
-                        </div>
+                        </button>
                     </div>
                 </Card>
                 <Card className="bg-gradient-to-br from-yellow-200 to-orange-300 text-yellow-800">
