@@ -1,3 +1,3 @@
-## 2024-05-23 - Modal Accessibility Wins
-**Learning:** Adding `aria-label` and `Escape` key support to a central `Modal` component is a high-leverage micro-improvement. It fixes accessibility and usability across dozens of instances (ConfirmModal, Edit forms, etc.) with a single file change.
-**Action:** Always check the core UI components (`Modal`, `Button`, `Input`) first for missing accessibility attributes before fixing individual page instances.
+## 2025-05-23 - Accessibility Toggle Pattern
+**Learning:** Converting interactive `div`s to `button`s requires careful handling of children content to prevent screen reader verbosity.
+**Action:** Use `aria-label` on the button to provide a single, clear description and `aria-hidden="true"` on the children to hide redundant information.
