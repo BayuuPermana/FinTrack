@@ -74,8 +74,20 @@ const GoalsPage = () => {
                                     <div className="flex justify-between items-start">
                                         <h2 className="text-xl font-bold text-gray-800 dark:text-white">{goal.name}</h2>
                                         <div className="flex space-x-2">
-                                           <button onClick={() => openModal(goal)} className="text-gray-400 hover:text-indigo-500"><Edit size={18} /></button>
-                                           <button onClick={() => openConfirmModal(goal.id)} className="text-gray-400 hover:text-red-500"><Trash2 size={18} /></button>
+                                           <button
+                                                onClick={() => openModal(goal)}
+                                                className="text-gray-400 hover:text-indigo-500"
+                                                aria-label={`Edit ${goal.name}`}
+                                            >
+                                                <Edit size={18} />
+                                            </button>
+                                           <button
+                                                onClick={() => openConfirmModal(goal.id)}
+                                                className="text-gray-400 hover:text-red-500"
+                                                aria-label={`Delete ${goal.name}`}
+                                            >
+                                                <Trash2 size={18} />
+                                            </button>
                                         </div>
                                     </div>
                                     <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Target: {formatCurrency(goal.targetAmount)}</p>

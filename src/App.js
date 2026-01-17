@@ -59,7 +59,11 @@ const App = () => {
                 <div className={`${theme} font-sans flex min-h-screen w-full`}>
                     {/* Sidebar */}
                     <aside className={`fixed z-30 inset-y-0 left-0 transform ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] bg-white dark:bg-gray-800 ${isSidebarCollapsed ? 'w-24' : 'w-64'} flex flex-col border-r border-gray-200 dark:border-gray-700`}>
-                        <button onClick={() => setSidebarCollapsed(!isSidebarCollapsed)} className={`hidden md:flex items-center w-full p-4 h-16 shrink-0 focus:outline-none text-left ${isSidebarCollapsed ? 'justify-center' : 'justify-between'}`}>
+                        <button
+                            onClick={() => setSidebarCollapsed(!isSidebarCollapsed)}
+                            className={`hidden md:flex items-center w-full p-4 h-16 shrink-0 focus:outline-none text-left ${isSidebarCollapsed ? 'justify-center' : 'justify-between'}`}
+                            aria-label={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+                        >
                             <div className={`flex items-center overflow-hidden transition-all duration-300 ${isSidebarCollapsed ? 'w-0 opacity-0' : 'w-auto opacity-100'}`}>
                                 <div className="p-2 bg-sky-500 rounded-lg flex items-center justify-center w-10 h-10 shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -102,7 +106,11 @@ const App = () => {
                                 </div>
                                 <span className="text-xl font-.bold text-gray-800 dark:text-white">FinTrack</span>
                             </div>
-                            <button onClick={() => setSidebarOpen(!isSidebarOpen)} className="p-2 rounded-md text-gray-600 dark:text-gray-300 focus:outline-none">
+                            <button
+                                onClick={() => setSidebarOpen(!isSidebarOpen)}
+                                className="p-2 rounded-md text-gray-600 dark:text-gray-300 focus:outline-none"
+                                aria-label={isSidebarOpen ? "Close sidebar" : "Open sidebar"}
+                            >
                                 {isSidebarOpen ? <ChevronsLeft size={24} strokeWidth={2}/> : <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16m-7 6h7" /></svg>}
                             </button>
                         </div>

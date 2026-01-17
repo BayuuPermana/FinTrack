@@ -68,8 +68,20 @@ const SavingsPage = () => {
                                             <h2 className="text-xl font-bold text-gray-800 dark:text-white">{account.name}</h2>
                                         </div>
                                         <div className="flex space-x-2">
-                                           <button onClick={() => openModal(account)} className="text-gray-400 hover:text-sky-500"><Edit size={18} /></button>
-                                           <button onClick={() => openConfirmModal(account.id)} className="text-gray-400 hover:text-red-500"><Trash2 size={18} /></button>
+                                           <button
+                                                onClick={() => openModal(account)}
+                                                className="text-gray-400 hover:text-sky-500"
+                                                aria-label={`Edit ${account.name}`}
+                                            >
+                                                <Edit size={18} />
+                                            </button>
+                                           <button
+                                                onClick={() => openConfirmModal(account.id)}
+                                                className="text-gray-400 hover:text-red-500"
+                                                aria-label={`Delete ${account.name}`}
+                                            >
+                                                <Trash2 size={18} />
+                                            </button>
                                         </div>
                                     </div>
                                     <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Institution: {account.institution}</p>
