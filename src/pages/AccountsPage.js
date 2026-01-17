@@ -57,8 +57,20 @@ const AccountsPage = () => {
                                 <div className="flex justify-between items-start mb-2">
                                     <h2 className="text-xl font-bold text-gray-800 dark:text-white">{account.name}</h2>
                                     <div className="flex space-x-2">
-                                        <button onClick={() => openModal(account)} className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"><Edit size={18} /></button>
-                                        <button onClick={() => openConfirmModal(account.id)} className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"><Trash2 size={18} /></button>
+                                        <button
+                                            onClick={() => openModal(account)}
+                                            className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                            aria-label={`Edit ${account.name}`}
+                                        >
+                                            <Edit size={18} />
+                                        </button>
+                                        <button
+                                            onClick={() => openConfirmModal(account.id)}
+                                            className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                                            aria-label={`Delete ${account.name}`}
+                                        >
+                                            <Trash2 size={18} />
+                                        </button>
                                     </div>
                                 </div>
                                 <p className="text-2xl font-semibold text-gray-900 dark:text-white">{formatCurrency(account.balance)}</p>

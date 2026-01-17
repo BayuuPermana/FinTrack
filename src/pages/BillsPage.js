@@ -72,7 +72,11 @@ const BillsPage = () => {
                                 {upcomingBills.map(bill => (
                                     <div key={bill.id} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
                                         <div className="flex items-center space-x-4">
-                                            <button onClick={() => handlePayBill(bill)} className="w-6 h-6 border-2 border-orange-500 rounded-full flex-shrink-0"></button>
+                                            <button
+                                                onClick={() => handlePayBill(bill)}
+                                                className="w-6 h-6 border-2 border-orange-500 rounded-full flex-shrink-0"
+                                                aria-label={`Mark ${bill.name} as paid`}
+                                            ></button>
                                             <div>
                                                 <p className="font-semibold text-gray-900 dark:text-white">{bill.name}</p>
                                                 <p className="text-sm text-gray-500 dark:text-gray-400">{bill.category} {bill.isRecurring && "(Recurring)"}</p>
@@ -83,8 +87,20 @@ const BillsPage = () => {
                                                 <p className="font-bold text-lg text-orange-500">{formatCurrency(bill.amount)}</p>
                                                 <p className="text-sm text-gray-500 dark:text-gray-400">Due: {new Date(bill.dueDate).toLocaleDateString()}</p>
                                             </div>
-                                            <button onClick={() => openModal(bill)} className="text-gray-400 hover:text-indigo-500"><Edit size={18} /></button>
-                                            <button onClick={() => openConfirmModal(bill.id)} className="text-gray-400 hover:text-red-500"><Trash2 size={18} /></button>
+                                            <button
+                                                onClick={() => openModal(bill)}
+                                                className="text-gray-400 hover:text-indigo-500"
+                                                aria-label={`Edit ${bill.name}`}
+                                            >
+                                                <Edit size={18} />
+                                            </button>
+                                            <button
+                                                onClick={() => openConfirmModal(bill.id)}
+                                                className="text-gray-400 hover:text-red-500"
+                                                aria-label={`Delete ${bill.name}`}
+                                            >
+                                                <Trash2 size={18} />
+                                            </button>
                                         </div>
                                     </div>
                                 ))}
@@ -98,7 +114,11 @@ const BillsPage = () => {
                                 {paidBills.map(bill => (
                                     <div key={bill.id} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg opacity-60">
                                         <div className="flex items-center space-x-4">
-                                            <button onClick={() => handlePayBill(bill)} className="w-6 h-6 border-2 border-green-500 bg-green-500 rounded-full flex-shrink-0 flex items-center justify-center text-white">
+                                            <button
+                                                onClick={() => handlePayBill(bill)}
+                                                className="w-6 h-6 border-2 border-green-500 bg-green-500 rounded-full flex-shrink-0 flex items-center justify-center text-white"
+                                                aria-label={`Mark ${bill.name} as unpaid`}
+                                            >
                                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>
                                             </button>
                                             <div>

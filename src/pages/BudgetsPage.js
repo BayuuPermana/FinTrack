@@ -106,8 +106,20 @@ const BudgetsPage = () => {
                                             <p className="text-sm text-gray-500 dark:text-gray-400">{budget.category}</p>
                                         </div>
                                         <div className="flex space-x-2">
-                                            <button onClick={() => openModal(budget)} className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"><Edit size={18} /></button>
-                                            <button onClick={() => openConfirmModal(budget.id)} className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"><Trash2 size={18} /></button>
+                                            <button
+                                                onClick={() => openModal(budget)}
+                                                className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                                aria-label={`Edit ${budget.name}`}
+                                            >
+                                                <Edit size={18} />
+                                            </button>
+                                            <button
+                                                onClick={() => openConfirmModal(budget.id)}
+                                                className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                                                aria-label={`Delete ${budget.name}`}
+                                            >
+                                                <Trash2 size={18} />
+                                            </button>
                                         </div>
                                     </div>
                                     <div className="space-y-4 mt-4">

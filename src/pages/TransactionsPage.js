@@ -90,8 +90,20 @@ const TransactionsPage = () => {
                                         </td>
                                         <td className="p-4 text-center">
                                             <div className="flex justify-center space-x-2">
-                                                <button onClick={() => openModal(t)} className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"><Edit size={18} /></button>
-                                                <button onClick={() => openConfirmModal(t.id)} className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"><Trash2 size={18} /></button>
+                                                <button
+                                                    onClick={() => openModal(t)}
+                                                    className="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
+                                                    aria-label={`Edit transaction: ${t.description}`}
+                                                >
+                                                    <Edit size={18} />
+                                                </button>
+                                                <button
+                                                    onClick={() => openConfirmModal(t.id)}
+                                                    className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+                                                    aria-label={`Delete transaction: ${t.description}`}
+                                                >
+                                                    <Trash2 size={18} />
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
